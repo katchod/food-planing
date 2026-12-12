@@ -38,7 +38,6 @@ export function DishTile({ recipe, height, radius = 16, children }: { recipe: Re
 
 const NAV: { route: Route['name']; label: string; icon: string }[] = [
   { route: 'plan', label: 'Plan', icon: 'calendar' },
-  { route: 'cooking', label: 'Gotowanie', icon: 'pot' },
   { route: 'favorites', label: 'Ulubione', icon: 'heart' },
   { route: 'sources', label: 'Moje strony', icon: 'globe' },
 ];

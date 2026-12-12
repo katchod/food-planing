@@ -34,7 +34,6 @@ export interface Data {
   favorites: string[];
   eaten: Record<string, number>;
   plan: Plan | null;
-  cookingDone: string[];
   /** Dishes from last week waiting for a rating. */
   toRate: string[];
 }
@@ -51,6 +50,5 @@ export const defaultData = (): Data => ({
   favorites: [],
   eaten: {},
   plan: null,
-  cookingDone: [],
   toRate: [],
 });

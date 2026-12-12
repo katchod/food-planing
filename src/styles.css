@@ -158,27 +158,6 @@ p { margin: 0; }
 .login-title { margin: 14px 0 0; font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03em; }
 .switch { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
 
-/* Cooking timeline */
-.progress { height: 6px; border-radius: 3px; background: var(--line2); margin-top: 8px; overflow: hidden; }
-.progress div { height: 100%; background: var(--green); border-radius: 3px; transition: width 0.2s; }
-.time-field input { border: none; padding: 0; font-size: 15px; font-weight: 600; background: none; color: var(--ink); min-height: 24px; }
-.timeline { list-style: none; margin: 0; padding: 0; }
-.tl-step { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line2); }
-.tl-step.now { margin: 6px -16px; padding: 14px 16px; background: var(--soft); border-radius: 16px; border-bottom: none; }
-.tl-check {
-  flex: 0 0 auto; width: 44px; height: 44px; margin: -9px -9px -9px -9px; border: none; background: none; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; position: relative; color: #FFFFFF;
-}
-.tl-check::before { content: ''; position: absolute; width: 26px; height: 26px; border-radius: 13px; border: 1.5px solid #CFCCC5; box-sizing: border-box; }
-.tl-step.now .tl-check::before { border: 2px solid var(--green); }
-.tl-step.done .tl-check::before { background: var(--green); border-color: var(--green); }
-.tl-check svg { position: relative; }
-.tl-title { margin-top: 3px; font-size: 15px; }
-.tl-step.done .tl-title { color: var(--muted); text-decoration: line-through; }
-.tl-step.now .tl-title { font-weight: 600; }
-.now-label { color: var(--green); font-weight: 600; }
-.tl-tip { margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--body); }
-
 /* Favorites */
 .rate-card { padding: 18px; background: var(--soft); border-radius: 20px; }
 .rate-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }

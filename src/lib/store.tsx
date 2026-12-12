@@ -56,7 +56,7 @@ function rollWeek(d: Data, recipes: Recipe[]): Data {
     next = { ...next, eaten, toRate: d.plan.dishIds.filter((id) => d.ratings[id] == null) };
   }
   const dishIds = pickDishes(recipes, next, next.settings.dishesPerWeek);
-  return { ...next, plan: { id: crypto.randomUUID(), weekStart: week, dishIds }, cookingDone: [] };
+  return { ...next, plan: { id: crypto.randomUUID(), weekStart: week, dishIds } };
 }
 
 export function StoreProvider({ userId, email, children }: { userId: string; email: string; children: ReactNode }) {
@@ -122,7 +122,6 @@ export function StoreProvider({ userId, email, children }: { userId: string; ema
     update((d) => ({
       ...d,
       plan: { id: crypto.randomUUID(), weekStart: mondayOf(), dishIds: pickDishes(recipes, d, d.settings.dishesPerWeek) },
-      cookingDone: [],
     }));
   }, [recipes, update]);
 

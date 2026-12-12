@@ -77,12 +77,7 @@ export function PlanScreen() {
           ))}
         </div>
 
-        {hero && (
-          <a href={href({ name: 'cooking' })} className="btn primary mt-28">
-            Plan gotowania i wekowania <Icon name="arrow" size={18} />
-          </a>
-        )}
-        <button className="btn ghost mt-8" onClick={regenerate}><Icon name="refresh" size={18} />Wylosuj nowy plan</button>
+        <button className="btn ghost mt-28" onClick={regenerate}><Icon name="refresh" size={18} />Wylosuj nowy plan</button>
       </main>
       <BottomNav active="plan" />
     </div>

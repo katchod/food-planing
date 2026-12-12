@@ -6,7 +6,6 @@ import { useRoute } from './lib/router';
 import { Login } from './screens/Login';
 import { PlanScreen } from './screens/PlanScreen';
 import { DishScreen } from './screens/DishScreen';
-import { CookingScreen } from './screens/CookingScreen';
 import { FavoritesScreen } from './screens/FavoritesScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 
@@ -15,8 +14,6 @@ function Screens() {
   switch (route.name) {
     case 'dish':
       return <DishScreen id={route.id} />;
-    case 'cooking':
-      return <CookingScreen />;
     case 'favorites':
       return <FavoritesScreen />;
     case 'sources':

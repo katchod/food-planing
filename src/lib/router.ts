@@ -3,14 +3,13 @@ import { useEffect, useState } from 'react';
 export type Route =
   | { name: 'plan' }
   | { name: 'dish'; id: string }
-  | { name: 'cooking' }
   | { name: 'favorites' }
   | { name: 'sources' };
 
 export function parse(hash: string): Route {
   const [, name, id] = hash.replace(/^#/, '').split('/');
   if (name === 'dish' && id) return { name: 'dish', id: decodeURIComponent(id) };
-  if (name === 'cooking' || name === 'favorites' || name === 'sources') return { name };
+  if (name === 'favorites' || name === 'sources') return { name };
   return { name: 'plan' };
 }
 
