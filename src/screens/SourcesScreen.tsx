@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BottomNav } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { TAG_LABEL, type Tag } from '../data/recipes';
@@ -21,6 +21,18 @@ function normalizeUrl(raw: string): string | null {
 function siteName(url: string) {
   const host = hostOf(url).split('.')[0];
   return host.charAt(0).toUpperCase() + host.slice(1);
+}
+
+/** Ask our server function for the recipe page's preview photo. Resolves to '' when there is none. */
+async function fetchRecipePhoto(url: string): Promise<string> {
+  try {
+    const res = await fetch(`/api/og-image?url=${encodeURIComponent(url)}`);
+    if (!res.ok) return '';
+    const { image } = (await res.json()) as { image: string | null };
+    return image ?? '';
+  } catch {
+    return '';
+  }
 }
 
 function SourceEditor({ source, onSave, onCancel, onDelete }: { source: Source; onSave: (s: Source) => void; onCancel: () => void; onDelete: () => void }) {
@@ -120,8 +132,28 @@ export function SourcesScreen() {
     setNewUrl('');
   }
 
+  const fetching = useRef(new Set<string>());
+
+  /** Look up a photo for a recipe link once; the result (or '' for none) is saved with the source. */
+  function loadPhoto(s: Source) {
+    if (s.kind !== 'recipe' || s.image !== undefined || fetching.current.has(s.id)) return;
+    fetching.current.add(s.id);
+    fetchRecipePhoto(s.url).then((image) => {
+      fetching.current.delete(s.id);
+      update((d) => ({ ...d, sources: d.sources.map((x) => (x.id === s.id && x.url === s.url ? { ...x, image } : x)) }));
+    });
+  }
+
+  // Recipe links added before photos existed: look theirs up once.
+  useEffect(() => {
+    data.sources.forEach(loadPhoto);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.sources]);
+
   function saveSource(s: Source) {
-    update((d) => ({ ...d, sources: d.sources.some((x) => x.id === s.id) ? d.sources.map((x) => (x.id === s.id ? s : x)) : [...d.sources, s] }));
+    const prev = data.sources.find((x) => x.id === s.id);
+    const saved = prev && prev.url !== s.url ? { ...s, image: undefined } : s;
+    update((d) => ({ ...d, sources: d.sources.some((x) => x.id === s.id) ? d.sources.map((x) => (x.id === s.id ? saved : x)) : [...d.sources, saved] }));
     setEditing(null);
     setDraft(null);
   }

@@ -28,6 +28,8 @@ export interface Recipe {
   ingredients: Ingredient[];
   steps: string[];
   custom?: boolean;
+  /** Photo URL (relative to the app, or absolute for own recipes). */
+  image?: string;
 }
 
 const BUILT_IN = 'Słoikowy Plan';
@@ -426,5 +428,29 @@ export const RECIPES: Recipe[] = [
     ],
   },
 ];
+
+// Free photos from Unsplash (unsplash.com/license: free to use, no attribution required).
+const PHOTOS: Record<string, string> = {
+  'curry-ciecierzyca': '1731328351443-ea233d9b8037',
+  'krem-z-dyni': '1476718406336-bb5a9690ee2a',
+  'chili-sin-carne': '1638329389022-daef2efb71b3',
+  dal: '1627366422957-3efa9c6df0fc',
+  'zupa-soczewicowa': '1530734575165-ce39d996fbaa',
+  ratatouille: '1572453800999-e8d2d1589b7c',
+  'pomidorowa-z-fasola': '1603105037880-880cd4edfb0d',
+  'leczo-ciecierzyca': '1634234498505-51b316832b28',
+  'gulasz-pieczarki': '1596797038530-2c107229654b',
+  'bigos-wege': '1695089027936-465ca9835017',
+  'kapusniak-wege': '1744094127448-90d2a828ed08',
+  'krupnik-wege': '1665593998976-d957f2827fe7',
+  'pulpety-soczewica': '1565086869529-8c7802cca7a0',
+  'gulasz-bataty': '1540432797114-187727adf19b',
+  'krem-brokul': '1578859318509-62790b079366',
+};
+
+for (const r of RECIPES) {
+  const id = PHOTOS[r.id];
+  if (id) r.image = `https://images.unsplash.com/photo-${id}?w=900&q=70&auto=format&fit=crop`;
+}
 
 export const TAG_LABEL: Record<Tag, string> = { zupa: 'Zupy', glowne: 'Dania główne', straczki: 'Strączki' };

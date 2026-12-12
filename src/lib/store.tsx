@@ -41,6 +41,7 @@ function sourceToRecipe(s: Source): Recipe {
     ingredients: lines.map((name) => ({ name })),
     steps: [],
     custom: true,
+    image: s.image || undefined,
   };
 }
 

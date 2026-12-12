@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Recipe } from '../data/recipes';
 import type { Route } from '../lib/router';
 import { href } from '../lib/router';
@@ -18,12 +19,18 @@ function tileColors(id: string) {
   return TILES[h % TILES.length];
 }
 
-/** Coloured placeholder instead of a photo; recipes have no images yet. */
+/** Dish photo; falls back to a coloured tile with a jar when there is no photo or it fails to load. */
 export function DishTile({ recipe, height, radius = 16, children }: { recipe: Recipe; height: number; radius?: number; children?: React.ReactNode }) {
   const [bg, fg] = tileColors(recipe.id);
+  const [failed, setFailed] = useState(false);
+  const photo = recipe.image && !failed ? recipe.image : null;
   return (
     <div className="tile" style={{ height, borderRadius: radius, background: bg, color: fg }}>
-      <Icon name="jar" size={Math.min(40, height / 4)} strokeWidth={1.5} />
+      {photo ? (
+        <img className="tile-photo" src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+      ) : (
+        <Icon name="jar" size={Math.min(40, height / 4)} strokeWidth={1.5} />
+      )}
       {children}
     </div>
   );

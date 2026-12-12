@@ -17,6 +17,8 @@ export interface Source {
   cookMinutes?: number;
   jarMl?: 400 | 500;
   ingredients?: string;
+  /** Photo taken from the recipe page; '' = looked, none found. */
+  image?: string;
 }
 
 export interface Plan {
